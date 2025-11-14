@@ -1,0 +1,12 @@
+{% extends 'main.html' %}
+
+{% block title %}Welcome to Online Testing System{% endblock %}
+
+{% block top %}
+<a href="{% url 'OTS:registrationForm' %}">Signup</a>
+<a href="{% url 'OTS:login' %}">Login</a>
+{% endblock %}
+
+{% block content %}
+<p>Welcome to Online Testing System.</p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'main.html' %}
+
+{% block title %}Welcome to Online Testing System{% endblock %}
+
+{% block top %}
+<a href="{% url 'OTS:registrationForm' %}">Signup</a>
+<a href="{% url 'OTS:login' %}">Login</a>
+{% endblock %}
+
+{% block content %}
+{% if userStatus == 1 %}
+<div class = "userStatus">
+    Sorry, username is already taken. Please choose a different username.<br>
+    Click Here for <a href="{% url 'OTS:registrationForm' %}">Signup</a>
+</div>
+{% elif userStatus == 2 %}
+<div class = "userStatus">
+    Registration successful! You can now <a href="{% url 'OTS:login' %}">login</a>
+</div>
+{% elif userStatus == 3 %}
+<div class = "userStatus">
+    OOPS! Something went wrong. Please try again.<br>
+    Click Here for <a href="{% url 'OTS:registrationForm' %}">Signup</a>
+</div>
+{% endif %}
+{% endblock %}
